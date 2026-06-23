@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats</title>
+
+    <link rel="stylesheet" href="seats.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <h1 id="movieTitle">Select Your Seats</h1>
+
+    <div class="seat-legend-row">
+        <div><span class="legend unbooked"></span>Unbooked</div>
+        <div><span class="legend selected"></span>Selected</div>
+        <div><span class="legend booked"></span>Booked</div>
+    </div>
+
+    <div class="screen"></div>
+
+    <div class="seat-container" id="seatContainer"></div>
+
+    <p style="text-align:center;">
+        Selected Seats:
+        <span id="count">0</span>
+        |
+        Total:
+        ₹<span id="total">0</span>
+    </p>
+
+    <div style="text-align:center;">
+        <button onclick="bookSeats()">Book Now</button>
+    </div>
+
+    <!-- Confirmation Modal -->
+
+    <div id="confirmationModal" class="modal">
+
+        <div class="modal-content ticket-content" id="ticketArea">
+
+            <h2>Booking Confirmed</h2>
+
+            <img
+                src=""
+                alt="Poster"
+                id="confirmPoster"
+                class="ticket-poster"
+            >
+
+            <h3 id="confirmTitle"></h3>
+
+            <div class="dotted-line">
+                Scan QR Code At Theatre
+            </div>
+
+            <div class="booking-info">
+
+                <div class="booking-details">
+
+                    <p>
+                        <strong>Date:</strong>
+                        <span id="confirmDate"></span>
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong>
+                        <span id="confirmTime"></span>
+                    </p>
+
+                    <p>
+                        <strong>Theatre:</strong>
+                        <span id="confirmTheatre"></span>
+                    </p>
+
+                    <p>
+                        <strong>Seats:</strong>
+                        <span id="confirmSeats"></span>
+                    </p>
+
+                    <p>
+                        <strong>Booking ID:</strong>
+                        <span id="bookingId"></span>
+                    </p>
+
+                </div>
+
+                <div id="qrcode"></div>
+
+            </div>
+
+            <div style="text-align:center;">
+                <button onclick="downloadTicketAsImage()">
+                    Download Ticket
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Movie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">SELECT A MOVIE</h1>
+
+<div id="moviecontainer"></div>
+
+<div class="modal" id="movieModal">
+    <div class="modalcontent">
+        <h2 id="selectedMoviename"></h2>
+
+        <h3>Select Date</h3>
+        <div id="dateblock"></div>
+
+        <h3>Select Theatre & Time</h3>
+        <div id="theatrecontainer"></div>
+    </div>
+</div>
+
+<script>
+
+if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "auth.html";
+}
+
+const movies = [
+{
+    title:"Theri",
+    poster:"theri.jpeg"
+},
+{
+    title:"Jananayagan",
+    poster:"jana.jpeg"
+},
+{
+    title:"Remo",
+    poster:"remo.jpeg"
+},
+{
+    title:"Ponniyin Selvan",
+    poster:"ponni.jpg"
+},
+{
+    title:"With Love",
+    poster:"withlove.webp"
+},
+{
+    title:"Dude",
+    poster:"dude.jpg"
+}
+];
+
+const theatres = [
+{
+    name:"Vetri",
+    times:["10:00 AM","1:00 PM","4:00 PM"]
+},
+{
+    name:"Cinipriya",
+    times:["10:00 AM","1:00 PM","4:00 PM"]
+},
+{
+    name:"Jazz",
+    times:["10:00 AM","1:00 PM","4:00 PM"]
+}
+];
+
+const moviecontainer =
+document.getElementById("moviecontainer");
+
+const selectedMoviename =
+document.getElementById("selectedMoviename");
+
+const dateblock =
+document.getElementById("dateblock");
+
+const theatrecontainer =
+document.getElementById("theatrecontainer");
+
+let selectedMovie;
+let selectedDate;
+
+movies.forEach(movie => {
+
+    const div =
+    document.createElement("div");
+
+    div.className = "movie-block";
+
+    div.innerHTML = `
+        <img src="${movie.poster}" alt="${movie.title}">
+        <h3>${movie.title}</h3>
+    `;
+
+    div.addEventListener("click", () => {
+        openModal(movie);
+    });
+
+    moviecontainer.appendChild(div);
+});
+
+function openModal(movie){
+
+    selectedMovie = movie;
+
+    selectedMoviename.textContent =
+    movie.title;
+
+    document.getElementById("movieModal")
+    .style.display = "flex";
+
+    renderDates();
+    renderTheatres();
+}
+
+function renderDates(){
+
+    dateblock.innerHTML = "";
+
+    const today = new Date();
+
+    for(let i=0;i<5;i++){
+
+        const d = new Date(today);
+
+        d.setDate(d.getDate()+i);
+
+        const div =
+        document.createElement("div");
+
+        div.className = "date-item";
+
+        div.textContent =
+        d.toDateString().slice(4,10);
+
+        if(i===0){
+            div.classList.add("selected");
+            selectedDate = d.toDateString();
+        }
+
+        div.addEventListener("click",()=>{
+
+            document
+            .querySelectorAll(".date-item")
+            .forEach(el =>
+                el.classList.remove("selected")
+            );
+
+            div.classList.add("selected");
+
+            selectedDate =
+            d.toDateString();
+        });
+
+        dateblock.appendChild(div);
+    }
+}
+
+function renderTheatres(){
+
+    theatrecontainer.innerHTML = "";
+
+    theatres.forEach(theatre=>{
+
+        const div =
+        document.createElement("div");
+
+        div.className = "theatre-block";
+
+        div.innerHTML =
+        `<h3>${theatre.name}</h3>`;
+
+        theatre.times.forEach(time=>{
+
+            const btn =
+            document.createElement("button");
+
+            btn.className =
+            "time-btn";
+
+            btn.textContent =
+            time;
+
+            btn.addEventListener("click",()=>{
+
+                localStorage.setItem(
+                    "selectedMovie",
+                    JSON.stringify({
+                        ...selectedMovie,
+                        theatre:theatre.name,
+                        time:time,
+                        date:selectedDate
+                    })
+                );
+
+                window.location.href =
+                "seats.html";
+            });
+
+            div.appendChild(btn);
+        });
+
+        theatrecontainer.appendChild(div);
+    });
+}
+
+</script>
+
+</body>
+</html>

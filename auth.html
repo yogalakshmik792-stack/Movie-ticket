@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book My Movie - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login">
+    <h2>Book My Movie</h2>
+
+    <input type="text" id="user" placeholder="Username">
+
+    <input type="password" id="pass" placeholder="Password">
+
+    <div class="buttons">
+        <button onclick="signup()">Sign Up</button>
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<script>
+
+function signup() {
+
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    if(u && p){
+
+        localStorage.setItem(
+            "user",
+            JSON.stringify({u,p})
+        );
+
+        alert("Signup Successful");
+    }
+    else{
+        alert("Enter Username and Password");
+    }
+}
+
+function login(){
+
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    const saved =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(saved && u===saved.u && p===saved.p){
+
+        localStorage.setItem(
+            "loggedInUser",
+            u
+        );
+
+        window.location.href="index.html";
+    }
+    else{
+        alert("Invalid Credentials");
+    }
+}
+
+</script>
+
+</body>
+</html>

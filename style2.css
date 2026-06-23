@@ -1,0 +1,22 @@
+.movie-card{
+    background-color: rgb(155, 151, 151);
+    padding: 5px;
+    border-radius: 5px;
+    max-width: 200px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+.movie-card img
+{
+width: 100%;
+height: 200px;
+
+}
+#moviecontainer
+{
+ margin: 20px;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
+}

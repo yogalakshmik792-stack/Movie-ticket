@@ -1,0 +1,128 @@
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#111;
+    color:white;
+}
+
+/* LOGIN */
+
+.login{
+    width:300px;
+    margin:100px auto;
+    padding:20px;
+    background:#222;
+    border-radius:10px;
+    text-align:center;
+}
+
+.login input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:green;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* MOVIES */
+
+#moviecontainer{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.movie-block{
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.movie-block:hover{
+    transform:scale(1.05);
+}
+
+.movie-block img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.movie-block h3{
+    padding:10px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modalcontent{
+    background:white;
+    color:black;
+    width:80%;
+    max-width:700px;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* DATE */
+
+#dateblock{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.date-item{
+    padding:10px;
+    background:#ddd;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.date-item.selected{
+    background:green;
+    color:white;
+}
+
+/* THEATRES */
+
+.theatre-block{
+    margin-bottom:20px;
+}
+
+.time-btn{
+    margin:5px;
+}
